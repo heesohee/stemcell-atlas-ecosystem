@@ -1,0 +1,8 @@
+.DS_Store
+~$*
+.env
+
+# 이 저장소에는 코드와 데이터를 두지 않는다. 문서만 둔다.
+*.parquet
+*.duckdb
+*.h5ad
