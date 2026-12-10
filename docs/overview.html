@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<title>StemCell Atlas Ecosystem — 연구 질문으로 본 저장소 세 개</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px 24px 56px;background:#f6f7f9;color:#1c2433;
+     font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:21px;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:#6b7684;font-size:13.5px;margin:0 0 26px}
+.rq{background:#14223a;color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:10px}
+.rq .lbl{font-size:11.5px;letter-spacing:1.6px;color:#8fa6c8;margin-bottom:9px}
+.rq .q{font-size:17.5px;font-weight:600;line-height:1.55;letter-spacing:-.2px}
+.rq .q em{font-style:normal;color:#9fd0ff}
+.falsify{background:#fff;border:1px solid #dfe3e8;border-left:3px solid #c0392b;
+         border-radius:0 10px 10px 0;padding:13px 18px;margin-bottom:26px;font-size:13.5px}
+.falsify b{color:#c0392b}
+.chain{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:0;align-items:stretch;margin-bottom:8px}
+.arrow{display:flex;align-items:center;justify-content:center;color:#9aa5b4;font-size:21px}
+.repo{background:#fff;border:1px solid #dfe3e8;border-radius:13px;padding:17px 18px;display:flex;flex-direction:column}
+.repo h2{font-size:14px;margin:0 0 2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.3px}
+.role{font-size:12px;color:#6b7684;margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid #eef0f3}
+.serves{font-size:11.5px;color:#3b6fb6;background:#eef5ff;border-radius:6px;padding:6px 9px;margin-bottom:12px;line-height:1.5}
+.repo ul{margin:0;padding-left:16px;font-size:13px;line-height:1.75;flex:1}
+.repo li::marker{color:#aab4c2}
+.n{font-variant-numeric:tabular-nums;font-weight:600}
+.meta{margin-top:12px;padding-top:10px;border-top:1px solid #eef0f3;font-size:11.5px;color:#8a93a0}
+.state{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:5px;vertical-align:1px}
+.ok{background:#e8f5ec;color:#1e7a40}.wip{background:#fff4e2;color:#9a6208}.no{background:#f1f2f4;color:#767e8b}
+h3{font-size:14px;margin:30px 0 11px;letter-spacing:-.2px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe3e8;
+      border-radius:11px;overflow:hidden;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 13px;font-size:11.5px;color:#5a6472;font-weight:600}
+td{padding:9px 13px;border-top:1px solid #eef0f3;vertical-align:top}
+td.c{text-align:center;font-variant-numeric:tabular-nums}
+.bar{height:5px;border-radius:3px;background:#e4e8ed;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:#3b6fb6}
+.note{margin-top:22px;background:#fff;border:1px solid #dfe3e8;border-radius:11px;padding:15px 18px;font-size:13px}
+.note b{color:#c0392b}
+.foot{margin-top:24px;color:#8a93a0;font-size:11.5px}
+@media(max-width:860px){.chain{grid-template-columns:1fr;gap:9px}.arrow{transform:rotate(90deg);height:22px}}
+</style></head><body><div class="wrap">
+
+<h1>StemCell Atlas Ecosystem</h1>
+<p class="sub">저장소 세 개가 하나의 연구 질문을 나눠 맡는다 · 2026-12-10 기준</p>
+
+<div class="rq">
+  <div class="lbl">RESEARCH QUESTION</div>
+  <div class="q">배양 조건을 <em>신호 경로 좌표</em>로 표현하면,<br>
+  학습에 쓰지 않은 <em>분자</em>로 만든 조건의 세포 구성을 예측할 수 있는가?</div>
+</div>
+<div class="falsify">
+  <b>반증 시험 (LOMO)</b> — 한 분자를 쓴 조건을 전부 빼고 학습한 뒤 그 조건을 맞히는지 본다.
+  기준선을 못 넘으면 "경로 좌표가 분자를 가로질러 일반화한다"는 주장은 틀린 것이다.
+  지금 깨끗하게 시험 가능한 건 TGFβ 하나다 (SB431542 ↔ A-83-01).
+</div>
+
+<div class="chain">
+  <div class="repo">
+    <h2>stemcell-atlas-ecosystem</h2>
+    <div class="role">규칙을 정한다 · 코드 없음</div>
+    <div class="serves">질문을 <b>틀리게 답할 수 없게</b> 만든다 — 무엇을 성공으로 칠지 미리 못 박는다</div>
+    <ul>
+      <li>아키텍처 5종 (시스템·데이터·KB·MLOps·서비스)</li>
+      <li>Data Contract <span class="n">0.1.0-draft</span></li>
+      <li>ADR <span class="n">6</span>건</li>
+      <li>연구 계획 · 평가 설계 · ROADMAP</li>
+    </ul>
+    <div class="meta">파일 21 · 커밋 2<span class="state ok">문서 완료</span></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="repo">
+    <h2>stemcell-atlas-ai</h2>
+    <div class="role">답을 만든다 · 분석 엔진</div>
+    <div class="serves">좌표를 <b>만들고</b> 예측을 <b>잰다</b> — 질문에 실제로 답하는 곳</div>
+    <ul>
+      <li>데이터셋 카탈로그 <span class="n">108</span> · 내려받음 <span class="n">7</span></li>
+      <li>조건 큐레이션 <span class="n">86</span> · 논문 <span class="n">6</span></li>
+      <li>경로 좌표 <span class="n">64</span> 조건 × <span class="n">16</span> 축</li>
+      <li>T00 기준선 <span class="n">4</span>종 (모델이 넘어야 할 선)</li>
+      <li>주석 판정 <span class="n">4/8</span> — 라벨 아직 못 씀</li>
+    </ul>
+    <div class="meta">파일 99 · 커밋 6<span class="state wip">진행 중</span></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="repo">
+    <h2>stemcell-atlas-explorer</h2>
+    <div class="role">답을 보여준다 · 웹 서비스</div>
+    <div class="serves">분석을 <b>다시 하지 않는다</b> — ai 가 낸 산출물을 읽기만 한다</div>
+    <ul>
+      <li>화면 초안 <span class="n">10</span>개 (정적 HTML)</li>
+      <li>실제 데이터 <span class="n">7</span> · 합성 <span class="n">3</span></li>
+      <li>실제 구현은 미착수</li>
+      <li>계약이 서야 시작한다</li>
+    </ul>
+    <div class="meta">파일 5 · 커밋 3<span class="state no">초안만</span></div>
+  </div>
+</div>
+
+<h3>질문에 답하려면 넘어야 할 선 — T00 기준선</h3>
+<table>
+  <tr><th>대상</th><th>조건 수</th><th>기준선 MAE</th><th>모델이 넘어야 할 선</th><th>판정</th></tr>
+  <tr><td>class (전체)</td><td class="c">54</td><td class="c">0.1442</td><td class="c">0.1226</td>
+      <td>자료 충족</td></tr>
+  <tr><td>composition · HRT</td><td class="c">35</td><td class="c">0.1224</td><td class="c">0.1040</td>
+      <td>자료 부족</td></tr>
+  <tr><td>composition · STO</td><td class="c">8</td><td class="c">0.1485</td><td class="c">0.1262</td>
+      <td>자료 부족</td></tr>
+  <tr><td>composition · LUN</td><td class="c">7</td><td class="c">0.1075</td><td class="c">0.0914</td>
+      <td>자료 부족</td></tr>
+</table>
+
+<h3>지금 막혀 있는 곳</h3>
+<table>
+  <tr><th style="width:30%">단계</th><th>상태</th></tr>
+  <tr><td>조건 → 경로 좌표</td><td>된다. 64 조건이 좌표를 갖는다
+      <div class="bar"><i style="width:100%"></i></div></td></tr>
+  <tr><td>scRNA → 세포 조성 라벨</td><td><b>막혔다.</b> 판정 기준 8개 중 4개만 통과 — 라벨을 쓸 수 없다
+      <div class="bar"><i style="width:50%"></i></div></td></tr>
+  <tr><td>좌표 → 조성 예측 (T01)</td><td>보류. 라벨이 서야 시작한다
+      <div class="bar"><i style="width:0%"></i></div></td></tr>
+  <tr><td>LOMO 반증 시험</td><td>아직. TGFβ 하나만 시험 가능
+      <div class="bar"><i style="width:0%"></i></div></td></tr>
+</table>
+
+<div class="note">
+  <b>한 줄로</b> — 질문의 입력(경로 좌표)은 섰고, 출력(세포 조성 라벨)이 아직 안 섰다.
+  그래서 모델 학습도 반증 시험도 시작하지 않았다. 숫자를 만들 수는 있지만 믿을 수 없는 숫자여서
+  만들지 않는다.
+</div>
+
+<p class="foot">수치는 전부 저장소의 실제 파일에서 읽은 것이다. 합성값 없음.</p>
+</div></body></html>
