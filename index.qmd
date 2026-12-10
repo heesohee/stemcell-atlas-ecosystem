@@ -1,0 +1,64 @@
+---
+title: "StemCell Atlas Ecosystem"
+subtitle: "줄기세포 연구 생태계의 설계 · 데이터 계약 · 의사결정 기록"
+toc: false
+---
+
+::: {.hero}
+이 저장소는 **규칙을 정하는 곳**이다. 코드와 데이터는 두지 않는다.
+세 저장소가 하나의 연구 질문을 어떻게 나눠 맡는지, 서로 무엇을 주고받기로
+약속했는지, 그리고 그 결정을 왜 그렇게 내렸는지를 모아 둔다.
+:::
+
+## 연구 질문
+
+배양접시에서 만든 세포는 몸속의 세포와 얼마나 다른가. 그리고 그 거리를
+**배지에 넣은 분자들**로 설명할 수 있는가.
+
+입력은 배양 조건을 경로 좌표로 바꾼 벡터이고, 출력은 생체 참조와의 거리다.
+설계와 반증 조건은 [연구 계획](docs/research/research_plan.md)에 있다.
+
+## 세 저장소
+
+::: {.course-grid}
+::: {.course-card}
+[📐]{.emoji}
+
+### [ecosystem](https://heesohee.github.io/stemcell-atlas-ecosystem/)
+
+규칙을 정한다 — 아키텍처, Data Contract, ADR, 로드맵.
+
+[여기]{.tag .live}
+:::
+
+::: {.course-card}
+[🧬]{.emoji}
+
+### [ai](https://heesohee.github.io/stemcell-atlas-ai/)
+
+답을 만든다 — 데이터 수집, 전사체 분석, 경로 좌표, 모델.
+
+[진행 중]{.tag .live}
+:::
+
+::: {.course-card .soon}
+[🔭]{.emoji}
+
+### [explorer](https://heesohee.github.io/stemcell-atlas-explorer/)
+
+보여준다 — 아틀라스 탐색과 연구 포털.
+
+[설계 단계]{.tag .soon}
+:::
+:::
+
+## 어디부터 볼까
+
+::: {.steps}
+1. [개요](README.md) — 생태계 전체를 한 장으로
+2. [연구 계획](docs/research/research_plan.md) — 질문, 반증 시험(LOMO), 평가 설계
+3. [시스템 아키텍처](docs/architecture/system_architecture.md) — 저장소 사이의 경계
+4. [Data Contract](contracts/DATA_CONTRACT.md) — 저장소끼리 주고받는 산출물 명세
+5. [ADR](docs/adr/README.md) — 왜 그렇게 정했는지 6건
+6. [로드맵](ROADMAP.md) — Phase 00~12
+:::

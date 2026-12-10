@@ -1,0 +1,120 @@
+# 사이트 전체 설정. main 에 push 하면 .github/workflows/publish.yml 이 이 파일을 읽어
+# _site/ 를 만들고 GitHub Pages 에 올린다. 문서는 전부 저장소의 .md 원문 그대로 쓴다.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - README.md
+    - ROADMAP.md
+    - contracts/**/*.md
+    - docs/**/*.md
+    # Quarto 는 하위 폴더의 README.md 를 기본으로 건너뛴다. 사이드바에서 쓰므로 따로 적는다.
+    - contracts/schemas/README.md
+    - docs/adr/README.md
+    - docs/research/README.md
+
+lang: ko
+
+website:
+  title: "StemCell Atlas Ecosystem"
+  description: "줄기세포 연구 생태계의 설계 · 데이터 계약 · 의사결정 기록"
+  site-url: https://heesohee.github.io/stemcell-atlas-ecosystem/
+  repo-url: https://github.com/heesohee/stemcell-atlas-ecosystem
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - text: 홈
+        href: index.qmd
+      - text: 연구
+        href: docs/research/research_plan.md
+      - text: 아키텍처
+        href: docs/architecture/system_architecture.md
+      - text: Data Contract
+        href: contracts/DATA_CONTRACT.md
+      - text: ADR
+        href: docs/adr/README.md
+      - text: 로드맵
+        href: ROADMAP.md
+    right:
+      - text: ai
+        href: https://heesohee.github.io/stemcell-atlas-ai/
+      - text: explorer
+        href: https://heesohee.github.io/stemcell-atlas-explorer/
+      - icon: github
+        href: https://github.com/heesohee/stemcell-atlas-ecosystem
+        aria-label: GitHub
+  sidebar:
+    style: floating
+    collapse-level: 2
+    contents:
+      - text: 개요
+        href: README.md
+      - text: 로드맵
+        href: ROADMAP.md
+      - text: 초기 작업
+        href: docs/INITIAL_TASKS.md
+      - section: 연구
+        contents:
+          - text: 연구 문서 안내
+            href: docs/research/README.md
+          - text: 연구 계획
+            href: docs/research/research_plan.md
+      - section: 아키텍처
+        contents:
+          - text: 시스템
+            href: docs/architecture/system_architecture.md
+          - text: 데이터
+            href: docs/architecture/data_architecture.md
+          - text: Knowledge
+            href: docs/architecture/knowledge_architecture.md
+          - text: MLOps
+            href: docs/architecture/mlops_architecture.md
+          - text: 서비스
+            href: docs/architecture/service_architecture.md
+      - section: Data Contract
+        contents:
+          - text: 계약 본문
+            href: contracts/DATA_CONTRACT.md
+          - text: 스키마
+            href: contracts/schemas/README.md
+      - section: ADR
+        contents:
+          - text: 목록
+            href: docs/adr/README.md
+          - text: 001 저장소 3분할
+            href: docs/adr/ADR-001-three-repository-strategy.md
+          - text: 002 Knowledge Base 우선
+            href: docs/adr/ADR-002-knowledge-base-first.md
+          - text: 003 온톨로지 표준화
+            href: docs/adr/ADR-003-ontology-based-metadata-standardization.md
+          - text: 004 MLflow 도입
+            href: docs/adr/ADR-004-mlflow-adoption.md
+          - text: 005 분석과 시각화 분리
+            href: docs/adr/ADR-005-separation-of-analysis-and-visualization.md
+          - text: 006 버전 있는 Data Contract
+            href: docs/adr/ADR-006-versioned-data-contract.md
+  page-footer:
+    center: "StemCell Atlas Ecosystem · 문서는 저장소의 LICENSE 를 따른다"
+
+format:
+  html:
+    theme:
+      dark: [darkly, styles/dark.scss]
+      light: [cosmo, styles/light.scss]
+    css: styles/site.css
+    include-in-header: styles/fonts.html
+    include-after-body: styles/mermaid.html
+    toc: true
+    toc-title: 이 페이지에서
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    smooth-scroll: true
+    mermaid:
+      theme: neutral
