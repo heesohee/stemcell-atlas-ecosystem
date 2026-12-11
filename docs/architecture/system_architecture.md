@@ -14,7 +14,7 @@ flowchart TD
         GXA["Expression Atlas"]; STF["Stemformatics"]
     end
 
-    subgraph AI["stemcell-atlas-ai — 분석 엔진"]
+    subgraph AI["stemcell-atlas-ai: 분석 엔진"]
         KF["<b>Knowledge Foundation</b><br/>온톨로지 · 엔티티 · 근거"]
         MS["<b>Metadata Schema &amp; Validation</b><br/>JSON Schema · Pydantic"]
         DE["<b>Data Engineering</b><br/>수집 · 전처리 · Harmonization"]
@@ -28,7 +28,7 @@ flowchart TD
 
     MLF[("<b>MLflow</b><br/>Tracking · Registry")]
 
-    subgraph EXP["stemcell-atlas-explorer — 웹 서비스"]
+    subgraph EXP["stemcell-atlas-explorer: 웹 서비스"]
         API["FastAPI"]; UI["Next.js Cell Atlas"]
     end
 
@@ -50,7 +50,7 @@ flowchart TD
     style PUB fill:#065f46,color:#fff
 ```
 
-## 2. 경계 — 무엇이 어디에 사는가
+## 2. 경계: 무엇이 어디에 사는가
 
 경계를 흐리면 같은 로직이 두 곳에 생기고, 둘이 조용히 어긋난다.
 그래서 **경계는 규칙으로 정하고 ADR 에 남긴다.**
@@ -62,9 +62,9 @@ flowchart TD
 | 분석 (DEG · scRNA · ML) | ❌ | ✅ 유일 | ❌ |
 | MLflow 기록 | ❌ | ✅ | ❌ 조회만 |
 | 산출물 **생성** | ❌ | ✅ | ❌ |
-| 산출물 **소비** | ❌ | — | ✅ |
+| 산출물 **소비** | ❌ | - | ✅ |
 | 웹 서비스 배포 | ❌ | ❌ | ✅ 유일 |
-| 내부 검증용 시각화 | ❌ | ✅ 허용 | — |
+| 내부 검증용 시각화 | ❌ | ✅ 허용 | - |
 
 ### ai 의 `dashboard/` 는 왜 허용되는가
 
@@ -81,7 +81,7 @@ ai 저장소에는 이미 FastAPI 기반 데이터셋 대시보드가 있다. �
 | 배포 | 안 한다 (localhost) | 한다 |
 
 내부 검증 도구로 남기고 **공개 배포하지 않는다.** explorer 가 서면 역할이 겹치는지 다시 본다.
-그때 겹치면 지운다 — 두 벌로 유지하지 않는다.
+그때 겹치면 지운다: 두 벌로 유지하지 않는다.
 
 ## 3. 데이터가 흐르는 방향
 
@@ -110,7 +110,7 @@ sequenceDiagram
 ```
 
 버전이 안 맞으면 **조용히 넘어가지 않고 멈춘다.** 낡은 산출물을 새 UI 로 보여주는 것이
-가장 찾기 어려운 종류의 오류다 — 이 프로젝트에서 이미 한 번 겪었다
+가장 찾기 어려운 종류의 오류다: 이 프로젝트에서 이미 한 번 겪었다
 ([ADR-006](../adr/ADR-006-versioned-data-contract.md) 의 "왜 이 결정을 했나").
 
 ## 4. MLflow 의 위치
@@ -119,7 +119,7 @@ MLflow 는 파이프라인 **안**이 아니라 **옆**에 있다. 분석 결과
 
 - ai 가 기록한다 (write)
 - explorer 는 **승인된 모델과 그 지표만** 읽는다 (read)
-- MLflow 서버 자체를 공개 웹에 노출하지 않는다 — explorer 의 FastAPI 가 앞에 선다
+- MLflow 서버 자체를 공개 웹에 노출하지 않는다: explorer 의 FastAPI 가 앞에 선다
 
 자세한 것은 [MLOps 아키텍처](mlops_architecture.md).
 
@@ -133,7 +133,7 @@ MLflow 는 파이프라인 **안**이 아니라 **옆**에 있다. 분석 결과
 | 메타데이터 저장 | Parquet + 스키마 검증 | CSV, 검증 없음 |
 | 워크플로 | Snakemake | bash 스크립트 |
 | Bulk DEG | DESeq2 · edgeR | limma-voom (이미 동작) |
-| scRNA | Scanpy · AnnData | 자체 마커 argmax — **포화 문제** |
+| scRNA | Scanpy · AnnData | 자체 마커 argmax: **포화 문제** |
 | ML | LR · ElasticNet · RF · XGBoost | 기준선만, 모델 없음 |
 | Explorer | Next.js + FastAPI | 없음 |
 

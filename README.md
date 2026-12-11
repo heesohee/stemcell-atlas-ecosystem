@@ -11,7 +11,7 @@
 이 저장소에는 **코드가 없다.** 세 저장소를 관통하는 공통 설계 · 표준 · 계약만 둔다.
 같은 표준을 두 곳에 적어 두지 않기 위해서다 ([ADR-006](docs/adr/ADR-006-versioned-data-contract.md)).
 
-**현재 상태:** Phase 00 (설계 · 문서 정비). 분석 엔진만 일부 구현돼 있다 — [아래](#지금-실제로-있는-것).
+**현재 상태:** Phase 00 (설계 · 문서 정비). 분석 엔진만 일부 구현돼 있다: [아래](#지금-실제로-있는-것).
 
 ---
 
@@ -75,18 +75,18 @@ flowchart LR
 
 | | 상태 |
 |---|---|
-| 데이터셋 카탈로그 | 108개 (accession 전수 조회 확인) — CSV, 아직 Parquet 아님 |
+| 데이터셋 카탈로그 | 108개 (accession 전수 조회 확인): CSV, 아직 Parquet 아님 |
 | 내려받아 분석 중 | 7개 |
 | 조건 큐레이션 | 5개 데이터셋 · 86 샘플 |
 | 세포 조성 라벨 | 4개 연구 · 54 조건 (위 · 폐 · 심장) |
 | Bulk DEG | limma-voom / 분위수정규화 구현 |
-| scRNA 주석 | 마커 argmax — **포화 문제 있음, 수정 대기** |
+| scRNA 주석 | 마커 argmax: **포화 문제 있음, 수정 대기** |
 | 기준선 | T00 측정 완료 (class MAE 0.1442) |
 | 학습된 모델 | **없음** |
-| Knowledge Base | **없음** — 마커 · 경로 매핑 CSV 2개뿐 |
+| Knowledge Base | **없음**: 마커 · 경로 매핑 CSV 2개뿐 |
 | Explorer | **없음** |
 
-> ⚠ **알려진 문제 — T01 보류.** scRNA 주석이 포화돼 있다(생쥐 EB 조건에서 pit 0.996,
+> ⚠ **알려진 문제: T01 보류.** scRNA 주석이 포화돼 있다(생쥐 EB 조건에서 pit 0.996,
 > unassigned 1.5%). 라벨을 고치기 전에는 모델을 학습하지 않는다.
 > 경위: [stemcell-atlas-ai/experiments/T00_baseline/README.md](https://github.com/heesohee/stemcell-atlas-ai/blob/main/experiments/T00_baseline/README.md)
 
@@ -107,5 +107,5 @@ flowchart LR
 
 ## 라이선스
 
-MIT. 외부 데이터와 온톨로지는 각자의 라이선스를 따른다 —
+MIT. 외부 데이터와 온톨로지는 각자의 라이선스를 따른다:
 [데이터 아키텍처](docs/architecture/data_architecture.md#라이선스와-접근-조건) 참고.

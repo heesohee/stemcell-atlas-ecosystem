@@ -33,7 +33,7 @@ gantt
 
 ---
 
-## Phase 00 · Project Initialization — 진행 중
+## Phase 00 · Project Initialization: 진행 중
 
 | 작업 | 상태 |
 |---|---|
@@ -56,11 +56,11 @@ MLflow 로컬 서버가 한 번 떠서 Run 하나를 기록한다.
 
 | 작업 | 선행 | 완료 기준 |
 |---|---|---|
-| 온톨로지 확보 (CL · UBERON · EFO · MONDO) | — | 버전 · 라이선스 기록됨 |
+| 온톨로지 확보 (CL · UBERON · EFO · MONDO) | - | 버전 · 라이선스 기록됨 |
 | DuckDB KB 스키마 구현 | 위 | 7개 테이블 생성 · 질의됨 |
 | `celltype_markers.csv` → **CL ID 부여** | 위 | 33행 전부 매핑 또는 `review_pending` |
 | `pathway_map.csv` → KB 흡수 | 위 | Reactome ID 연결 |
-| 매핑 검토 절차 | — | `mapping_status` 전이 규칙 문서화 |
+| 매핑 검토 절차 | - | `mapping_status` 전이 규칙 문서화 |
 | 데이터셋 1개로 매핑 검증 | 전부 | 원본 라벨 → CL 왕복 확인 |
 
 **완료 기준:** 임의의 원본 라벨을 넣으면 표준 용어 · 근거 · 신뢰 상태가 나온다.
@@ -117,7 +117,7 @@ ai 저장소를 전혀 참조하지 않는다.
 
 ---
 
-## Phase 06 · scRNA-seq — ⚠ 최우선 위험
+## Phase 06 · scRNA-seq: ⚠ 최우선 위험
 
 | 작업 | 왜 |
 |---|---|
@@ -146,7 +146,7 @@ GRN (pySCENIC) · Pseudobulk.
 
 | 작업 | 완료 기준 |
 |---|---|
-| T01 — LR · ElasticNet · RF · XGBoost | leave-one-study-out 에서 T00 초과 |
+| T01: LR · ElasticNet · RF · XGBoost | leave-one-study-out 에서 T00 초과 |
 | LOMO 시험 (TGFβ) | 통과 또는 **실패 기록** |
 | 학습 코드 안에서 MLflow 기록 | 사후 기록 폐지 |
 
@@ -184,6 +184,6 @@ Cell Atlas 전체 화면 · 공개 배포 · 연구 보고서.
 
 저장소별 작업 목록은 [docs/INITIAL_TASKS.md](docs/INITIAL_TASKS.md).
 
-1. **scRNA 주석 포화 해결** (P06) — 다른 모든 것의 전제다
-2. **온톨로지 매핑 시작** (P01) — `celltype_markers.csv` 에 CL ID
-3. **MLflow 로컬 서버 한 번 띄우기** (P00) — 아직 검증 안 됨
+1. **scRNA 주석 포화 해결** (P06): 다른 모든 것의 전제다
+2. **온톨로지 매핑 시작** (P01): `celltype_markers.csv` 에 CL ID
+3. **MLflow 로컬 서버 한 번 띄우기** (P00): 아직 검증 안 됨

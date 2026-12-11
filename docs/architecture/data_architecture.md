@@ -33,13 +33,13 @@ flowchart LR
 
 | 계층 | 위치 | Git | 다시 만들 수 있나 |
 |---|---|---|---|
-| L0 Raw | `data/raw/` | ❌ | 아니오 — manifest 로 다시 받는다 |
+| L0 Raw | `data/raw/` | ❌ | 아니오: manifest 로 다시 받는다 |
 | L1 Processed | `data/processed/` | ❌ | 예 |
 | L2 Harmonized | `data/processed/` | ❌ | 예 |
 | L3 Analysis | `results/` | ❌ | 예 |
 | L4 Published | 산출물 저장소 | ❌ | 예 |
-| **메타데이터** | `data/metadata/` | ✅ | **아니오 — 사람이 만든다** |
-| **KB 매핑** | `knowledge_base/` | ✅ | **아니오 — 사람이 만든다** |
+| **메타데이터** | `data/metadata/` | ✅ | **아니오: 사람이 만든다** |
+| **KB 매핑** | `knowledge_base/` | ✅ | **아니오: 사람이 만든다** |
 
 **핵심은 마지막 두 줄이다.** 사람이 논문을 읽고 적은 것만 Git 이 보존할 가치가 있다.
 나머지는 전부 스크립트가 다시 만든다. 다시 만들 수 없는 것과 있는 것을 섞지 않는다.
@@ -83,8 +83,8 @@ erDiagram
 | 출처 | 쓰는 것 | 주의 |
 |---|---|---|
 | NCBI GEO | processed count matrix, supplementary | 보충파일 형식이 제각각 |
-| NCBI SRA | 원시 리드 | 초기 범위 밖 — 재분석 비용 큼 |
-| CELLxGENE | 큐레이션된 H5AD | 이미 CL 매핑됨 — 가장 저렴한 출발점 |
+| NCBI SRA | 원시 리드 | 초기 범위 밖: 재분석 비용 큼 |
+| CELLxGENE | 큐레이션된 H5AD | 이미 CL 매핑됨: 가장 저렴한 출발점 |
 | Expression Atlas | 발현 프로파일 | |
 | Stemformatics | 줄기세포 특화 | |
 
@@ -121,7 +121,7 @@ JSON Schema + Pydantic 으로 2단계를 본다.
 
 > **현재:** 전부 CSV 다. Parquet · Zarr · DuckDB 전환은 Phase 02–03 작업이다.
 > 지금 데이터 크기(108 데이터셋 · 86 샘플)에서는 CSV 로도 불편하지 않다.
-> **불편해지기 전에 바꾸지 않는다** — 바꾸는 시점의 기준은 ROADMAP 에 적는다.
+> **불편해지기 전에 바꾸지 않는다**: 바꾸는 시점의 기준은 ROADMAP 에 적는다.
 
 ## 6. 라이선스와 접근 조건
 

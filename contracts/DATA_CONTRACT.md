@@ -1,12 +1,12 @@
 # Data Contract
 
-**버전: `0.1.0-draft`** · 상태: **초안 — 아직 어떤 산출물도 이 계약을 따르지 않는다**
+**버전: `0.1.0-draft`** · 상태: **초안: 아직 어떤 산출물도 이 계약을 따르지 않는다**
 
 ai 가 만들고 explorer 가 읽는 산출물의 명세다. 이 문서가 둘 사이의 **유일한 접점**이다.
 
 > 버전 **0.1.0-draft** · 따르는 산출물 **아직 없음** · SemVer
 >
-> 아직 초안이다. `1.0.0` 으로 확정되기 전에는 explorer 개발을 시작하지 않는다 —
+> 아직 초안이다. `1.0.0` 으로 확정되기 전에는 explorer 개발을 시작하지 않는다:
 > 계약이 바뀔 때마다 다시 만들게 되기 때문이다.
 → [ADR-006](../docs/adr/ADR-006-versioned-data-contract.md)
 
@@ -117,7 +117,7 @@ MINOR 이상은 explorer 가 대응할 때까지 **두 버전을 함께 낸다.*
 | `model_id` · `model_version` | string | ✅ | |
 | `mlflow_run_id` | string | ✅ | |
 | `task` | string | ✅ | `differentiation_prediction` 등 |
-| `split_strategy` | string | ✅ | **`leave_one_study_out` 등 — 반드시 적는다** |
+| `split_strategy` | string | ✅ | **`leave_one_study_out` 등: 반드시 적는다** |
 | `metric_name` · `metric_value` | string · float | ✅ | |
 | `baseline_name` · `baseline_value` | string · float | ✅ | **기준선 없는 수치는 싣지 않는다** |
 | `validation_status` | enum | ✅ | `registered` · `staging` · `validated` · `rejected` |

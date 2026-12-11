@@ -1,4 +1,4 @@
-# 서비스 아키텍처 — Cell Atlas Explorer
+# 서비스 아키텍처: Cell Atlas Explorer
 
 > explorer 는 **읽기 전용** · 버전 안 맞으면 **적재 거부** · 계산 **안 함**
 >
@@ -15,14 +15,14 @@ flowchart TB
     S[("산출물 저장소<br/>Parquet · Zarr · manifest.json")]
     MLF[("MLflow Registry")]
 
-    subgraph BE["Backend — FastAPI"]
+    subgraph BE["Backend: FastAPI"]
         LOAD["적재 · 계약 버전 검증"]
         DUCK[("DuckDB<br/>메타데이터 질의")]
         ZARR["Zarr/AnnData 리더<br/>발현값 부분 읽기"]
         REST["REST API · OpenAPI"]
     end
 
-    subgraph FE["Frontend — Next.js + TypeScript"]
+    subgraph FE["Frontend: Next.js + TypeScript"]
         PAGES["Explorer 화면"]
         VIZ["Plotly.js"]
     end
@@ -49,7 +49,7 @@ flowchart TB
 | **Model Performance Explorer** | 지표 · 혼동행렬 · SHAP | `model_metrics` |
 | **Research Reports** | 연구 서술 | 정적 문서 |
 
-## 3. 적재 — 버전이 안 맞으면 멈춘다
+## 3. 적재: 버전이 안 맞으면 멈춘다
 
 ```mermaid
 flowchart TD

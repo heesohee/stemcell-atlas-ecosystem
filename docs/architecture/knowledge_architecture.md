@@ -18,11 +18,11 @@
 
 ```mermaid
 flowchart TB
-    subgraph MD["메타데이터 — 데이터의 구조와 값"]
+    subgraph MD["메타데이터: 데이터의 구조와 값"]
         M1["datasets · samples · donors"]
         M2["cell_type_raw = 'AT2 cell'"]
     end
-    subgraph KB["Knowledge Base — 용어의 의미와 관계"]
+    subgraph KB["Knowledge Base: 용어의 의미와 관계"]
         K1["ontology_terms<br/>CL:0002063 = type II pneumocyte"]
         K2["ontology_mappings<br/>'AT2 cell' → CL:0002063"]
         K3["knowledge_relations<br/>CL:0002063 has_marker SFTPC"]
@@ -79,10 +79,10 @@ flowchart TB
 
 ### 두 필드가 중요하다
 
-**`mapping_status`** — `confirmed` / `candidate` / `review_pending` / `rejected`.
+**`mapping_status`**: `confirmed` / `candidate` / `review_pending` / `rejected`.
 매핑되지 않은 라벨을 억지로 묶지 않는다. 검토 대기로 남겨 두는 편이 틀린 매핑보다 낫다.
 
-**`context`** — 관계는 맥락 없이 참이 아니다.
+**`context`**: 관계는 맥락 없이 참이 아니다.
 `CL:0002063 has_marker SFTPC` 는 사람 폐에서 참이지만 맥락을 지우면 오용된다.
 종 · 조직 · 분화 단계 · 실험 조건을 함께 적는다.
 
@@ -96,7 +96,7 @@ flowchart TB
 
 `inferred` 를 `literature` 와 섞으면 자기가 만든 결과를 자기 근거로 쓰게 된다.
 
-## 5. 저장 — DuckDB + Parquet
+## 5. 저장: DuckDB + Parquet
 
 ```
 knowledge_base/
@@ -138,9 +138,9 @@ KB 가 바뀌면 같은 입력에서 다른 결과가 나온다. 그래서 **KB 
 |---|---|
 | 온톨로지 원본 | **없음** |
 | `ontology_mappings` | **없음** |
-| `celltype_markers.csv` | 있음 — 33행, 조직별 마커 + 추상 class. **CL ID 없음** |
-| `pathway_map.csv` | 있음 — 배지 성분 → 신호 경로 · 부호 |
-| `evidence` | **없음** — 논문 출처가 주석으로만 남아 있다 |
+| `celltype_markers.csv` | 있음: 33행, 조직별 마커 + 추상 class. **CL ID 없음** |
+| `pathway_map.csv` | 있음: 배지 성분 → 신호 경로 · 부호 |
+| `evidence` | **없음**: 논문 출처가 주석으로만 남아 있다 |
 
 두 CSV 는 이 프로젝트의 핵심 큐레이션이고, **분석 결과를 보고 되돌려 고치지 않는다.**
 고치면 순환논증이 된다. 변경할 때는 논문 근거와 함께 기록한다.
