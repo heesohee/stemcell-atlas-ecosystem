@@ -2,6 +2,8 @@
 
 **상태:** Accepted · **날짜:** 2026-12-10
 
+> **결정** — ai → explorer 산출물을 **버전이 붙은 Data Contract** 로 정의한다. 계약 원본은 ecosystem 에만 두고, SemVer 를 따른다.
+
 ## 배경
 
 [ADR-005](ADR-005-separation-of-analysis-and-visualization.md) 로 ai 와 explorer 를 갈랐다.

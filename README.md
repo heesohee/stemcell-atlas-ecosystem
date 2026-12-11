@@ -2,6 +2,8 @@
 
 > **From Transcriptomes to Cell Fate.**
 > Knowledge · Data · Intelligence · Discovery
+>
+> 저장소 **3**개 · ADR **6**건 · Data Contract **0.1.0-draft** · 진행 **Phase 00**
 
 줄기세포 전사체 데이터를 표준화하고, 분석하고, 분화 상태를 예측하고, 그 결과를
 공개 Cell Atlas 로 내보내는 연구 플랫폼의 **거버넌스 저장소**다.

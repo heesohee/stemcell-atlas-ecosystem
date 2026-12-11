@@ -2,6 +2,10 @@
 
 각 Phase 는 **완료 기준**이 있다. 기준을 못 채운 Phase 를 "대충 됐다"로 넘기지 않는다.
 
+> Phase **00~12** · 진행 중 **Phase 00** · 최우선 위험 **Phase 06 (scRNA)**
+>
+> Phase 마다 완료 기준이 있고, 기준을 못 채우면 다음으로 넘어가지 않는다.
+
 ```mermaid
 gantt
     dateFormat X

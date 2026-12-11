@@ -1,5 +1,10 @@
 # 통합 연구 계획
 
+> 세부 연구 **7**개 · 연구 질문 **1**개 · 자료 부족을 **인정한다**
+>
+> "배양 조건이 분화를 어떻게 바꾸는가"를 반증 가능한 한 문장으로 좁히고,
+> 평가 설계와 상업적 확장까지 적는다. 지금 자료가 모자란 곳도 그대로 적어 둔다.
+
 ## 1. 메인 주제
 
 > **Transcriptomic Landscape and Machine Learning-Based Prediction of Stem Cell Differentiation**
